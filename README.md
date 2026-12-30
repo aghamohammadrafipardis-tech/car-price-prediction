@@ -113,12 +113,9 @@ The `drop_first=True` option is used to avoid redundant dummy variables.
 
 ### 6. Feature Scaling
 
-Two scaling techniques are explored within the regression pipelines:
+`StandardScaler` is applied within the regression pipelines.
 
-- `MinMaxScaler`
-- `StandardScaler`
-
-These transformations help prepare numerical features for regression algorithms.
+This helps prepare numerical features for regression algorithms.
 
 ### 7. Train-Test Split
 
@@ -164,7 +161,7 @@ Linear Regression is used as a baseline model to estimate the relationship betwe
 **Configuration:**
 
 - `LinearRegression`
-- `MinMaxScaler`
+- `StandardScaler`
 - 10-Fold Cross-Validation
 
 ### 2. Ridge Regression
@@ -314,7 +311,7 @@ cd car-price-prediction
 ### 3. Install Dependencies
 
 ```bash
-pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+pip install -r requirements.txt
 ```
 
 ### 4. Launch Jupyter Notebook
@@ -327,7 +324,7 @@ jupyter notebook
 
 Open the following notebook:
 
-`CarPrice (3).ipynb`
+`car_price_prediction.ipynb`
 
 Make sure the dataset file `cardata.csv` is located in the same directory as the notebook.
 
@@ -374,27 +371,20 @@ Potential improvements for future versions include:
 ```text
 car-price-prediction/
 │
+├── car_price_prediction.ipynb   # Data exploration, modeling and evaluation
+├── cardata.csv                  # Used-car dataset
+├── requirements.txt             # Python dependencies
 ├── .gitignore
-│
-├── cardata.csv
-│   # Used-car dataset
-│
-├── CarPrice (3).ipynb
-│   # Data exploration, preprocessing,
-│   # feature engineering, model training,
-│   # hyperparameter tuning and evaluation
-│
-└── README.md
-    # Project documentation
+└── README.md                    # Project documentation
 ```
 
 ## ▶️ How to Run
 
 1. Clone the repository.
-2. Install the required Python libraries.
+2. Install the libraries with `pip install -r requirements.txt`.
 3. Ensure `cardata.csv` is in the project directory.
 4. Launch Jupyter Notebook.
-5. Open `CarPrice (3).ipynb`.
+5. Open `car_price_prediction.ipynb`.
 6. Execute the notebook cells sequentially.
 7. Review the visualizations, model comparisons, and evaluation metrics.
 
