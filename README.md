@@ -1,393 +1,322 @@
-
 # 🚗 Car Price Prediction
 
-A Machine Learning project focused on predicting the selling prices of used cars using Python and regression algorithms.
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-blue?logo=python\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Machine%20Learning-Regression-orange?logo=scikitlearn&logoColor=white](https://img.shields.io/badge/Machine%20Learning-Regression-orange?logo=scikitlearn\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Scikit--learn-Modeling-F7931E?logo=scikitlearn&logoColor=white](https://img.shields.io/badge/Scikit--learn-Modeling-F7931E?logo=scikitlearn\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter&logoColor=white](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Status-Completed-success](https://img.shields.io/badge/Status-Completed-success)" />
+\</p>
 
-The project explores a used-car dataset, applies data preprocessing and feature engineering techniques, and compares multiple regression models to identify the best-performing approach.
+\<p align="center">
+&#x20; \<b>An End-to-End Machine Learning Project for Predicting Used Car Prices\</b>
+\</p>
 
-## 🎯 Problem
+\<p align="center">
+&#x20; Exploring vehicle data, building regression models, and generating data-driven price predictions.
+\</p>
 
-Predicting the selling price of a used car is challenging because its market value depends on several factors, such as:
+---
 
-- Manufacturing year and vehicle age
-- Current market price
-- Distance driven
-- Fuel type
-- Seller type
-- Transmission type
-- Number of previous owners
+## 📌 Table of Contents
 
-The goal of this project is to develop regression models that estimate used-car selling prices based on these characteristics.
+- [🌟 Project Overview](#-project-overview)
+- [🎯 Business Problem](#-business-problem)
+- [💡 Project Objectives](#-project-objectives)
+- [📊 Dataset Description](#-dataset-description)
+- [⚙️ Project Workflow](#️-project-workflow)
+- [🔍 Exploratory Data Analysis](#-exploratory-data-analysis)
+- [🧹 Data Preprocessing](#-data-preprocessing)
+- [🛠️ Feature Engineering](#️-feature-engineering)
+- [🤖 Machine Learning Models](#-machine-learning-models)
+- [📈 Model Evaluation](#-model-evaluation)
+- [💻 Technologies & Libraries](#-technologies--libraries)
+- [📂 Project Structure](#-project-structure)
+- [🚀 Installation & Usage](#-installation--usage)
+- [🧠 Skills Demonstrated](#-skills-demonstrated)
+- [⚠️ Limitations](#️-limitations)
+- [🔮 Future Improvements](#-future-improvements)
+- [👩‍💻 Author](#-author)
 
-## 📊 Dataset
+---
 
-The project uses a dataset named `cardata.csv`, containing information about used cars.
+## 🌟 Project Overview
 
-### Dataset Overview
+**Car Price Prediction** is a supervised machine learning project designed to estimate the selling prices of used vehicles based on their specifications and historical data.
 
-| Property | Value |
-|---|---|
-| Dataset file | `cardata.csv` |
-| Initial records | 301 |
-| Initial features | 9 |
-| Records after preprocessing | 275 |
-| Problem type | Supervised Learning |
-| Task | Regression |
-| Target variable | `Selling_Price` |
+The project follows an end-to-end machine learning workflow, including data exploration, cleaning, preprocessing, feature engineering, model development, hyperparameter tuning, and performance evaluation.
+
+Multiple regression algorithms are implemented and compared to investigate their predictive performance.
+
+## 🎯 Business Problem
+
+Estimating the market value of a used vehicle can be challenging because several factors influence its price.
+
+These factors include:
+
+- 🚘 Manufacturing year
+- 💰 Present market price
+- 🛣️ Distance driven
+- ⛽ Fuel type
+- ⚙️ Transmission type
+- 🏪 Seller type
+- 👤 Previous ownership
+
+This project applies machine learning techniques to analyze these factors and develop a data-driven approach to used-car price estimation.
+
+## 💡 Project Objectives
+
+- Analyze and understand the dataset.
+- Identify important features affecting vehicle prices.
+- Perform data cleaning and preprocessing.
+- Conduct Exploratory Data Analysis (EDA).
+- Create meaningful features.
+- Develop and compare regression models.
+- Apply cross-validation techniques.
+- Optimize model hyperparameters.
+- Evaluate prediction performance.
+- Analyze prediction errors and model behavior.
+
+## 📊 Dataset Description
+
+The project uses a used-car dataset containing **301 records and 9 original features**.
 
 ### Dataset Features
 
-| Feature | Description |
-|---|---|
-| `Car_Name` | Name of the car model |
-| `Year` | Manufacturing year |
-| `Selling_Price` | Selling price of the car (target) |
-| `Present_Price` | Current ex-showroom price |
-| `Kms_Driven` | Total kilometers driven |
-| `Fuel_Type` | Fuel type (Petrol, Diesel, CNG) |
-| `Seller_Type` | Seller category (Dealer or Individual) |
-| `Transmission` | Transmission type (Manual or Automatic) |
-| `Owner` | Number of previous owners |
+| Feature         | Description                  |
+| --------------- | ---------------------------- |
+| `Car_Name`      | Name or model of the vehicle |
+| `Year`          | Manufacturing year           |
+| `Selling_Price` | Actual selling price         |
+| `Present_Price` | Current market price         |
+| `Kms_Driven`    | Total kilometers driven      |
+| `Fuel_Type`     | Fuel category                |
+| `Seller_Type`   | Type of seller               |
+| `Transmission`  | Transmission category        |
+| `Owner`         | Number of previous owners    |
 
-The target variable is `Selling_Price`.
+🎯 **Target Variable:** `Selling_Price`
 
-The original `Car_Name` and `Year` columns are removed after creating the `Age` feature.
+The objective is to predict the selling price based on the available vehicle features.
 
-## 🛠️ Project Workflow
+## ⚙️ Project Workflow
 
-The project follows an end-to-end Machine Learning workflow.
+The project follows these main stages:
 
-### 1. Data Loading and Exploration
+1. 📥 Importing libraries and loading data
+2. 🔎 Initial data inspection
+3. 🧹 Data cleaning
+4. 📊 Exploratory Data Analysis
+5. 🛠️ Feature engineering
+6. ✂️ Train-test splitting
+7. 🔄 Data preprocessing pipelines
+8. 🤖 Regression model training
+9. 🎛️ Hyperparameter tuning
+10. 📈 Model evaluation
+11. 🔁 Cross-validation
+12. 🚗 Prediction for new vehicle data
 
-- Load the dataset using Pandas.
-- Inspect the dataset structure and dimensions.
-- Explore statistical summaries.
-- Check data types and missing values.
-- Identify duplicate records.
+## 🔍 Exploratory Data Analysis
 
-### 2. Data Cleaning
+EDA is performed to understand the dataset, discover patterns, and investigate relationships between vehicle characteristics and selling prices.
 
-The preprocessing stage includes:
+### Analysis Includes
 
-- Checking for missing values.
-- Identifying duplicate records.
-- Removing duplicate entries.
-- Detecting outliers using the Interquartile Range (IQR) method.
-- Filtering outliers from selected numerical features.
+- Dataset dimensions and data types
+- Descriptive statistical analysis
+- Missing-value inspection
+- Duplicate detection
+- Numerical feature distributions
+- Relationships between numerical variables
+- Categorical feature comparisons
+- Feature correlation analysis
 
-After preprocessing, the dataset contains 275 records.
+### 📉 Data Visualizations
 
-### 3. Feature Engineering
+The notebook includes:
 
-A new feature called `Age` is created:
+- 📊 Histograms
+- 🔵 Scatter plots
+- 📦 Box plots
+- 🔥 Correlation heatmaps
+- 🎯 Actual vs. Predicted plots
+- 📉 Residual analysis plots
 
-`Age = 2026 - Year`
+## 🧹 Data Preprocessing
 
-This feature represents the age of each vehicle based on the reference year used in the notebook.
+The preprocessing stage prepares the dataset for machine learning algorithms.
 
-The original `Year` and `Car_Name` columns are then removed.
+Implemented techniques include:
 
-### 4. Exploratory Data Analysis (EDA)
+- Handling missing values
+- Removing duplicate records
+- Separating numerical and categorical features
+- Median imputation for numerical variables
+- Most-frequent imputation for categorical variables
+- Numerical feature scaling
+- One-Hot Encoding for categorical variables
 
-Exploratory analysis is performed to understand the dataset and identify relationships between features.
+Scikit-learn's `Pipeline` and `ColumnTransformer` are used to organize preprocessing operations and maintain consistency between training and prediction.
 
-Visualizations include:
+## 🛠️ Feature Engineering
 
-- Distribution plots for categorical variables.
-- Correlation heatmap.
-- Boxplots for numerical features.
-- Scatter plots showing relationships between vehicle characteristics and selling prices.
+Feature engineering helps create additional information from existing variables.
 
-### 5. Categorical Encoding
+### Vehicle Age
 
-Categorical features are converted into numerical representations using One-Hot Encoding with `pandas.get_dummies()`.
+A new feature is generated using the manufacturing year:
 
-The following columns are encoded:
+```python
+Vehicle Age = Reference Year - Manufacturing Year
+```
 
-- `Fuel_Type`
-- `Seller_Type`
-- `Transmission`
-- `Owner`
+This feature represents the age of each vehicle and provides an additional variable for analyzing price depreciation.
 
-The `drop_first=True` option is used to avoid redundant dummy variables.
-
-### 6. Feature Scaling
-
-`StandardScaler` is applied within the regression pipelines.
-
-This helps prepare numerical features for regression algorithms.
-
-### 7. Train-Test Split
-
-The dataset is divided into training and testing sets:
-
-| Parameter | Value |
-|---|---|
-| Training set | 80% |
-| Testing set | 20% |
-| Training records | 220 |
-| Testing records | 55 |
-| Random State | 42 |
-
-### 8. Model Training and Optimization
-
-Three regression approaches are implemented:
-
-- Linear Regression
-- Ridge Regression
-- Polynomial Regression with Ridge regularization
-
-GridSearchCV is used to optimize model hyperparameters.
-
-### 9. Model Evaluation
-
-The models are evaluated using:
-
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-- Cross-Validation R²
-
-Both test-set performance and cross-validation results are considered during model comparison.
-
-## 🤖 Models
+## 🤖 Machine Learning Models
 
 Three regression approaches are implemented and compared.
 
 ### 1. Linear Regression
 
-Linear Regression is used as a baseline model to estimate the relationship between input features and selling prices.
-
-**Configuration:**
-
-- `LinearRegression`
-- `StandardScaler`
-- 10-Fold Cross-Validation
+A baseline regression algorithm used to model linear relationships between input features and selling prices.
 
 ### 2. Ridge Regression
 
-Ridge Regression extends Linear Regression by adding L2 regularization.
+A regularized linear regression algorithm that applies L2 regularization to control coefficient magnitude and help reduce overfitting.
 
-This helps control model complexity and reduce the risk of overfitting.
+### 3. Polynomial Regression with Ridge
 
-Hyperparameter optimization is performed using `GridSearchCV`.
+Polynomial features are generated to capture nonlinear relationships. Ridge regularization is applied to help control model complexity.
 
-**Tuned parameters:**
+### 🎛️ Hyperparameter Tuning
 
-- Regularization strength (`alpha`)
-- Solver
+`GridSearchCV` is used to investigate suitable hyperparameter combinations for the polynomial Ridge model.
 
-The selected configuration uses:
+Cross-validation is incorporated into the tuning process to support more reliable model selection.
 
-| Parameter | Value |
-|---|---|
-| Alpha | 0.95 |
-| Solver | lsqr |
+## 📈 Model Evaluation
 
-The optimized model is evaluated using 10-Fold Cross-Validation.
+The models are evaluated using standard regression metrics.
 
-### 3. Polynomial Regression
+| Metric   | Description                  |
+| -------- | ---------------------------- |
+| MAE      | Mean Absolute Error          |
+| MSE      | Mean Squared Error           |
+| RMSE     | Root Mean Squared Error      |
+| R² Score | Coefficient of Determination |
 
-Polynomial Regression is used to capture nonlinear relationships between vehicle features and selling prices.
+### Evaluation Techniques
 
-`PolynomialFeatures` generates polynomial combinations of the input features.
+- Training and testing evaluation
+- Cross-validation
+- Actual vs. Predicted comparison
+- Residual analysis
+- Regression metric comparison
 
-Ridge Regression is used as the final estimator.
+These evaluation methods help assess prediction accuracy and understand model errors.
 
-The following polynomial degrees are evaluated:
+## 💻 Technologies & Libraries
 
-- Degree 1
-- Degree 2
-- Degree 3
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white](https://img.shields.io/badge/NumPy-013243?style=for-the-badge\&logo=numpy\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white](https://img.shields.io/badge/Pandas-150458?style=for-the-badge\&logo=pandas\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge\&logo=scikitlearn\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge\&logo=jupyter\&logoColor=white)" /> \</p>
 
-GridSearchCV selects the best configuration.
+| Technology       | Purpose                   |
+| ---------------- | ------------------------- |
+| Python           | Programming language      |
+| NumPy            | Numerical computations    |
+| Pandas           | Data manipulation         |
+| Matplotlib       | Data visualization        |
+| Seaborn          | Statistical visualization |
+| Scikit-learn     | Machine learning          |
+| Jupyter Notebook | Interactive development   |
 
-**Best configuration:**
+## 📂 Project Structure
 
-| Parameter | Value |
-|---|---|
-| Polynomial Degree | 2 |
-| Ridge Alpha | 1 |
-| Cross-Validation | 5-Fold |
+```text
+car-price-prediction/
+│
+├── 📓 car_price_prediction.ipynb
+├── 📊 cardata.csv
+├── 📄 README.md
+└── 📦 requirements.txt
+```
 
-Polynomial Regression with Degree 2 achieves the best test-set performance among the evaluated models.
+## 🚀 Installation & Usage
 
-## 🏆 Results
-
-The models are evaluated on the held-out test set.
-
-### Test Set Performance
-
-| Model | MSE | RMSE | R² Score |
-|---|---:|---:|---:|
-| Linear Regression | 1.3903 | 1.1791 | 0.8828 |
-| Ridge Regression | 1.3960 | 1.1815 | 0.8823 |
-| Polynomial Regression (Degree 2) | 0.4567 | 0.6758 | 0.9615 |
-
-### Best Model
-
-<badge color="success">Best Test Performance</badge>
-
-**Polynomial Regression (Degree 2)** achieved the best results:
-
-- MSE: 0.4567
-- RMSE: 0.6758
-- R² Score: 0.9615
-
-The model achieved an R² score of approximately 0.96 on the test set, indicating that it explains a large proportion of the variation in the target values under the current evaluation setup.
-
-### Cross-Validation
-
-The notebook also evaluates model performance using 10-Fold Cross-Validation.
-
-The tuned Polynomial Ridge model achieved:
-
-- 5-Fold GridSearchCV R²: 0.9372
-- 10-Fold Cross-Validation R²: 0.9399
-
-These results provide an additional assessment of the model beyond the single train-test split.
-
-**Note:** Results are based on the current notebook implementation. They should be interpreted in the context of the dataset size and preprocessing choices.
-
-## 💡 Key Takeaways
-
-Through this project, I practiced:
-
-- Loading and exploring real-world datasets using Pandas.
-- Performing Exploratory Data Analysis (EDA).
-- Identifying and handling duplicate records.
-- Detecting and filtering outliers using the IQR method.
-- Creating new features through Feature Engineering.
-- Encoding categorical variables using One-Hot Encoding.
-- Understanding and applying feature scaling.
-- Implementing Linear Regression and Ridge Regression.
-- Using Polynomial Features to capture nonlinear relationships.
-- Applying regularization to regression models.
-- Performing hyperparameter tuning with GridSearchCV.
-- Evaluating models using MSE, RMSE, and R².
-- Applying cross-validation to assess model performance.
-- Comparing multiple regression approaches.
-
-## ⚠️ Limitations
-
-The current implementation has several limitations:
-
-- **Small Dataset:** The dataset contains only 301 original records, which limits the amount of information available for training and evaluation.
-- **Reference Year:** The `Age` feature uses a fixed reference year of 2026. This value should be updated dynamically or explicitly configured when the model is reused.
-- **Outlier Filtering:** Removing outliers may also remove valid but unusual vehicles, potentially reducing the model's ability to generalize to extreme cases.
-- **Preprocessing Pipeline:** Categorical encoding is performed before the train-test split. A more robust implementation would fit preprocessing transformations using training data only.
-- **Limited Model Comparison:** Only three regression approaches are evaluated.
-- **Limited Dataset Coverage:** The model may not generalize well to different markets, vehicle categories, or future market conditions.
-- **No External Validation:** The model is not evaluated on an independent dataset from another source.
-
-The reported metrics should not be interpreted as a guarantee of real-world prediction accuracy.
-
-## 🛠️ Technologies Used
-
-- Python 3
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
-- Git
-- GitHub
-
-## ⚙️ Installation & Usage
-
-### 1. Clone the Repository
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/aghamohammadrafipardis-tech/car-price-prediction.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2️⃣ Navigate to the Project Directory
 
 ```bash
 cd car-price-prediction
 ```
 
-### 3. Install Dependencies
+### 3️⃣ Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Launch Jupyter Notebook
+### 4️⃣ Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-### 5. Open the Notebook
+### 5️⃣ Run the Project
 
-Open the following notebook:
+Open `car_price_prediction.ipynb` and execute the notebook cells sequentially.
 
-`car_price_prediction.ipynb`
+Make sure `cardata.csv` is available in the project directory.
 
-Make sure the dataset file `cardata.csv` is located in the same directory as the notebook.
+## 🧠 Skills Demonstrated
 
-Run the notebook cells sequentially to reproduce the analysis and model evaluation.
+- 🐍 Python Programming
+- 📊 Data Analysis
+- 🔍 Exploratory Data Analysis
+- 🧹 Data Cleaning
+- 🔄 Data Preprocessing
+- 🛠️ Feature Engineering
+- 🤖 Supervised Machine Learning
+- 📈 Regression Algorithms
+- 🎛️ Hyperparameter Optimization
+- 🔁 Cross-Validation
+- 📉 Model Evaluation
+- 📊 Data Visualization
+- 🧩 Scikit-learn Pipelines
 
-## 📖 What I Learned
+## ⚠️ Limitations
 
-This project helped me strengthen my understanding of the Machine Learning workflow, especially regression problems.
+- The dataset contains a relatively limited number of records.
+- Available features may not represent every factor influencing used-car prices.
+- Regional market differences and changing economic conditions are not explicitly modeled.
+- Model performance depends on dataset quality and representativeness.
+- Predictions should be considered estimates rather than guaranteed market prices.
 
-Key learning outcomes include:
+## 🔮 Future Improvements
 
-- Understanding the relationship between vehicle characteristics and selling prices.
-- Preparing real-world tabular datasets for Machine Learning.
-- Applying data cleaning and feature engineering techniques.
-- Understanding the effect of categorical encoding and feature scaling.
-- Learning how regularization can improve regression models.
-- Exploring nonlinear relationships through polynomial features.
-- Optimizing model parameters with GridSearchCV.
-- Using cross-validation for more reliable model assessment.
-- Comparing model performance using regression metrics.
-- Recognizing the importance of leakage-safe preprocessing.
-
-## 🚀 Future Improvements
-
-Potential improvements for future versions include:
-
-- Building a complete preprocessing pipeline using `ColumnTransformer` and `Pipeline`.
-- Moving categorical encoding inside the pipeline to prevent preprocessing leakage.
-- Replacing the fixed reference year with a configurable or dynamic value.
-- Comparing additional regression algorithms, such as:
-  - Decision Tree Regressor
-  - Random Forest Regressor
-  - Gradient Boosting Regressor
-  - XGBoost
-- Exploring more advanced feature engineering techniques.
-- Applying more extensive hyperparameter optimization.
-- Evaluating model stability using repeated cross-validation.
-- Analyzing feature importance and model interpretability.
-- Testing the model on additional used-car datasets.
-- Developing an interactive web application for car price prediction.
-
-## 📁 Project Structure
-
-```text
-car-price-prediction/
-│
-├── car_price_prediction.ipynb   # Data exploration, modeling and evaluation
-├── cardata.csv                  # Used-car dataset
-├── requirements.txt             # Python dependencies
-├── .gitignore
-└── README.md                    # Project documentation
-```
-
-## ▶️ How to Run
-
-1. Clone the repository.
-2. Install the libraries with `pip install -r requirements.txt`.
-3. Ensure `cardata.csv` is in the project directory.
-4. Launch Jupyter Notebook.
-5. Open `car_price_prediction.ipynb`.
-6. Execute the notebook cells sequentially.
-7. Review the visualizations, model comparisons, and evaluation metrics.
+- 📥 Collecting larger and more diverse datasets.
+- 🚘 Adding additional vehicle specifications.
+- 🌳 Investigating Random Forest and Gradient Boosting.
+- 🧪 Exploring additional feature selection techniques.
+- 🎛️ Performing more extensive hyperparameter optimization.
+- 🌐 Developing an interactive prediction interface.
+- 🚀 Deploying the model as a web application or API.
+- 📊 Monitoring model performance with new market data.
 
 ## 👩‍💻 Author
 
 **Pardis Aghamohammadrafi**
+
+---
+
+\<p align="center">
+&#x20; \<b>🚗 Turning Vehicle Data into Meaningful Price Predictions with Machine Learning\</b>
+\</p>
+
+\<p align="center">
+&#x20; ⭐ If you find this project interesting, consider giving it a star!
+\</p>
