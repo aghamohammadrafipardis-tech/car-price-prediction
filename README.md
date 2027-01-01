@@ -313,10 +313,10 @@ Make sure `cardata.csv` is available in the project directory.
 
 ---
 
-\<p align="center">
-&#x20; \<b>🚗 Turning Vehicle Data into Meaningful Price Predictions with Machine Learning\</b>
-\</p>
+<p align="center">
+  <b>🚗 Turning Vehicle Data into Meaningful Price Predictions with Machine Learning</b>
+</p>
 
-\<p align="center">
-&#x20; ⭐ If you find this project interesting, consider giving it a star!
-\</p>
+<p align="center">
+  ⭐ If you find this project interesting, consider giving it a star!
+</p>
